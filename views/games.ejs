@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet" />
+</head>
+<body class="container">
+
+  <h3 class="center-align"><%= title %></h3>
+
+  <form action="/games" method="POST" class="row">
+
+    <div class="input-field col s12 m6">
+      <input id="title" type="text" name="title" required />
+      <label for="title">Título</label>
+    </div>
+
+    <div class="input-field col s12 m6">
+      <input id="platform" type="text" name="platform" required />
+      <label for="platform">Plataforma</label>
+    </div>
+
+    <div class="input-field col s12 m6">
+      <input id="genre" type="text" name="genre" required />
+      <label for="genre">Género</label>
+    </div>
+
+    <div class="input-field col s12 m3">
+      <input id="releaseYear" type="number" name="releaseYear" required min="1950" max="2025" />
+      <label for="releaseYear">Año de lanzamiento</label>
+    </div>
+
+    <div class="input-field col s12 m3">
+      <input id="rating" type="number" name="rating" required min="1" max="10" step="0.1" />
+      <label for="rating">Calificación (1-10)</label>
+    </div>
+
+    <div class="col s12 center-align">
+      <button type="submit" class="btn waves-effect waves-light">Agregar Juego</button>
+    </div>
+
+  </form>
+
+  <hr />
+
+  <table class="striped">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Plataforma</th>
+        <th>Género</th>
+        <th>Año</th>
+        <th>Calificación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (games.length === 0) { %>
+        <tr>
+          <td colspan="5" class="center-align">No hay juegos agregados aún.</td>
+        </tr>
+      <% } else { %>
+        <% games.forEach(game => { %>
+          <tr>
+            <td><%= game.title %></td>
+            <td><%= game.platform %></td>
+            <td><%= game.genre %></td>
+            <td><%= game.releaseYear %></td>
+            <td><%= game.rating %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+</body>
+</html>
